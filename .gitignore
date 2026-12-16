@@ -1,0 +1,11 @@
+.env
+.env.backup
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.DS_Store
+backup_*.sql
+backup_*.sql.zst
