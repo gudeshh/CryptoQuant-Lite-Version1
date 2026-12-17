@@ -39,8 +39,30 @@ A lightweight Binance OHLCV collector that stores candle data in TimescaleDB.
    python -m collectors.binance_ohlcv
    ```
 
-## Configuration
+## Phase 2
 
+### Run indicator engine
+
+```sh
+# from repo root, with venv active
+python -m engine.indicators
+```
+
+This reads candles from Postgres (`collectors/config.py` / `.env`), computes indicators, and upserts into the `indicators` table (created by `db/03_indicators.sql` on a fresh DB init; if your DB was initialized before this file existed, run it manually once):
+
+```sh
+docker compose exec db psql -U crypto -d crypto_lite -f /docker-entrypoint-initdb.d/03_indicators.sql
+```
+
+### Run dashboard
+
+```sh
+streamlit run dashboard/app.py
+```
+
+Open the URL Streamlit prints (usually `http://localhost:8501`).
+
+## Configuration
 Configuration is loaded from environment variables and, when present, `.env`.
 The database runs the `timescale/timescaledb:latest-pg16` image.
 
